@@ -1,0 +1,6 @@
+{
+  "name": "Siddhi Finance - Microfinance Management System",
+  "description": "Comprehensive microfinance management web application for loan origination, JLG group center meetings, field collection, EMI tracking, KYC, loan agreements, accounting, and RBI-compliant reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

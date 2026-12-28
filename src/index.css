@@ -1,0 +1,1497 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* Mobile View Mode Scoped Layout (works even on desktop browsers) */
+.mobile-shell .mobile-main {
+  padding: 0.75rem !important;
+}
+
+.mobile-shell .mobile-main .grid:not(.print-page .grid):not(.print-grid) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.mobile-shell .mobile-main .grid.grid-cols-2:not(.print-page .grid),
+.mobile-shell .mobile-main .grid.grid-cols-5:not(.print-page .grid) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.mobile-shell .mobile-main [class*="lg:col-span-"]:not(.print-page *),
+.mobile-shell .mobile-main [class*="sm:col-span-"]:not(.print-page *),
+.mobile-shell .mobile-main [class*="md:col-span-"]:not(.print-page *) {
+  grid-column: span 1 / span 1 !important;
+}
+
+.mobile-shell .mobile-main [class*="sm:flex-row"]:not(.print-page *),
+.mobile-shell .mobile-main [class*="md:flex-row"]:not(.print-page *),
+.mobile-shell .mobile-main [class*="lg:flex-row"]:not(.print-page *) {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+.mobile-shell .mobile-main .print-page {
+  padding: 1.25rem !important;
+}
+
+.mobile-shell .mobile-main table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   3D Tactile Cards & Buttons System (Siddhi Finance)
+   ========================================================= */
+
+/* 3D Elevated Cards */
+main [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+main [class*="rounded-3xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+.fixed [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+.fixed [class*="rounded-3xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+.mobile-shell [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+.mobile-shell [class*="rounded-3xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea) {
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(2, 6, 23, 0.35),
+    0 6px 0 rgba(2, 6, 23, 0.65),
+    0 14px 26px -8px rgba(0, 0, 0, 0.55);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease;
+}
+
+/* Interactive/clickable cards get smooth 3D lift + press */
+main [class*="rounded-2xl"][class*="cursor-pointer"]:not(.print-page):hover,
+main [class*="rounded-3xl"][class*="cursor-pointer"]:not(.print-page):hover {
+  transform: translateY(-4px) perspective(900px) rotateX(1.2deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(2, 6, 23, 0.35),
+    0 10px 0 rgba(2, 6, 23, 0.68),
+    0 22px 34px -10px rgba(37, 99, 235, 0.28);
+}
+
+main [class*="rounded-2xl"][class*="cursor-pointer"]:not(.print-page):active,
+main [class*="rounded-3xl"][class*="cursor-pointer"]:not(.print-page):active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 0 rgba(2, 6, 23, 0.7),
+    0 6px 12px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Global subtle hover lift for dashboard & content cards (excluding modal shells) */
+main [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not([class*="cursor-pointer"]):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(2, 6, 23, 0.32),
+    0 8px 0 rgba(2, 6, 23, 0.62),
+    0 18px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Keep white A4 preview sheet elevated like a real crisp 3D document stack */
+.print-page {
+  box-shadow:
+    0 8px 0 #d6d3d1,
+    0 20px 38px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* 3D Tactile Embossed Buttons (all real buttons excluding bare text links and input-centered icons) */
+button:not(.no-3d):not([class*="hover:underline"]):not([class*="translate-y-1/2"]):not(:disabled) {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 3px 0 rgba(2, 6, 23, 0.7),
+    0 6px 12px -3px rgba(0, 0, 0, 0.42);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 140ms ease,
+              filter 140ms ease;
+}
+
+button:not(.no-3d):not([class*="hover:underline"]):not([class*="translate-y-1/2"]):not(:disabled):hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 4.5px 0 rgba(2, 6, 23, 0.72),
+    0 10px 18px -4px rgba(0, 0, 0, 0.48);
+}
+
+button:not(.no-3d):not([class*="hover:underline"]):not([class*="translate-y-1/2"]):not(:disabled):active {
+  transform: translateY(2.5px);
+  filter: brightness(0.97);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(2, 6, 23, 0.7),
+    0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* Color-matched 3D bottom extrusion lips for primary action buttons */
+button[class*="bg-blue-600"]:not(:disabled),
+button[class*="from-blue-600"]:not(:disabled),
+button[class*="bg-blue-500"]:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.2),
+    0 4px 0 #1e3a8a,
+    0 8px 16px -4px rgba(37, 99, 235, 0.45);
+}
+button[class*="bg-blue-600"]:not(:disabled):hover,
+button[class*="from-blue-600"]:not(:disabled):hover,
+button[class*="bg-blue-500"]:not(:disabled):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 5px 0 #1e3a8a,
+    0 12px 22px -4px rgba(59, 130, 246, 0.55);
+}
+button[class*="bg-blue-600"]:not(:disabled):active,
+button[class*="from-blue-600"]:not(:disabled):active,
+button[class*="bg-blue-500"]:not(:disabled):active {
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.35),
+    0 1px 0 #1e3a8a;
+}
+
+button[class*="bg-emerald-600"]:not(:disabled),
+button[class*="from-emerald-600"]:not(:disabled),
+button[class*="bg-emerald-500"]:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 0 #065f46,
+    0 8px 16px -4px rgba(16, 185, 129, 0.4);
+}
+button[class*="bg-emerald-600"]:not(:disabled):hover,
+button[class*="from-emerald-600"]:not(:disabled):hover,
+button[class*="bg-emerald-500"]:not(:disabled):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 5px 0 #065f46,
+    0 12px 22px -4px rgba(16, 185, 129, 0.5);
+}
+button[class*="bg-emerald-600"]:not(:disabled):active,
+button[class*="from-emerald-600"]:not(:disabled):active,
+button[class*="bg-emerald-500"]:not(:disabled):active {
+  box-shadow:
+    inset 0 2px 4px rgba(2, 44, 34, 0.35),
+    0 1px 0 #065f46;
+}
+
+button[class*="bg-amber-500"]:not(:disabled),
+button[class*="bg-amber-600"]:not(:disabled),
+button[class*="from-amber-500"]:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 4px 0 #92400e,
+    0 8px 16px -4px rgba(245, 158, 11, 0.42);
+}
+button[class*="bg-amber-500"]:not(:disabled):hover,
+button[class*="bg-amber-600"]:not(:disabled):hover,
+button[class*="from-amber-500"]:not(:disabled):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #92400e,
+    0 12px 22px -4px rgba(245, 158, 11, 0.52);
+}
+button[class*="bg-amber-500"]:not(:disabled):active,
+button[class*="bg-amber-600"]:not(:disabled):active,
+button[class*="from-amber-500"]:not(:disabled):active {
+  box-shadow:
+    inset 0 2px 4px rgba(120, 53, 15, 0.3),
+    0 1px 0 #92400e;
+}
+
+button[class*="bg-indigo-600"]:not(:disabled),
+button[class*="from-indigo-600"]:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 0 #312e81,
+    0 8px 16px -4px rgba(79, 70, 229, 0.45);
+}
+button[class*="bg-indigo-600"]:not(:disabled):active,
+button[class*="from-indigo-600"]:not(:disabled):active {
+  box-shadow:
+    inset 0 2px 4px rgba(30, 27, 75, 0.35),
+    0 1px 0 #312e81;
+}
+
+button[class*="bg-red-950"]:not(:disabled),
+button[class*="bg-red-600"]:not(:disabled),
+button[class*="bg-rose-600"]:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 0 #450a0a,
+    0 8px 14px -4px rgba(220, 38, 38, 0.35);
+}
+button[class*="bg-red-950"]:not(:disabled):active,
+button[class*="bg-red-600"]:not(:disabled):active,
+button[class*="bg-rose-600"]:not(:disabled):active {
+  box-shadow:
+    inset 0 2px 4px rgba(69, 10, 10, 0.4),
+    0 1px 0 #450a0a;
+}
+
+/* Keep compact header/nav segmented toggles clean & proportional */
+header button,
+nav[aria-label="Mobile navigation"] button {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 0 rgba(2, 6, 23, 0.65);
+}
+header button:active,
+nav[aria-label="Mobile navigation"] button:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 rgba(2, 6, 23, 0.65);
+}
+
+/* Sidebar 3D tactile nav keys */
+aside button:not([class*="bg-blue-600"]) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 0 rgba(2, 6, 23, 0.45);
+}
+aside button:not([class*="bg-blue-600"]):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 rgba(2, 6, 23, 0.65),
+    0 6px 10px -4px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   Dynamic 5-Theme CSS Variables (Navy, Emerald, Indigo, Burgundy, Slate)
+   ========================================================= */
+
+:root,
+html[data-theme="navy"] {
+  --theme-primary: #2563eb;
+  --theme-primary-hover: #1d4ed8;
+  --theme-primary-dark: #1e3a8a;
+  --theme-secondary: #4f46e5;
+  --theme-soft-bg: #eff6ff;
+  --theme-soft-bg-strong: #dbeafe;
+  --theme-soft-border: #93c5fd;
+  --theme-ink: #1d4ed8;
+  --theme-hero-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #4338ca 100%);
+  --theme-btn-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --theme-canvas-light: radial-gradient(circle at 8% 8%, #dbeafe 0%, transparent 42%),
+                        radial-gradient(circle at 92% 12%, #e0e7ff 0%, transparent 40%),
+                        radial-gradient(circle at 80% 90%, #fef3c7 0%, transparent 45%),
+                        linear-gradient(160deg, #eff6ff 0%, #f1f5f9 55%, #eef2ff 100%);
+  --theme-sidebar-light: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  --theme-header-light: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(239,246,255,0.95) 60%, rgba(238,242,255,0.95) 100%);
+  --theme-card-lip: #bfdbfe;
+  --theme-card-border: #cbd5e1;
+  --theme-glow: rgba(37, 99, 235, 0.30);
+}
+
+html[data-theme="emerald"] {
+  --theme-primary: #059669;
+  --theme-primary-hover: #047857;
+  --theme-primary-dark: #064e3b;
+  --theme-secondary: #0d9488;
+  --theme-soft-bg: #ecfdf5;
+  --theme-soft-bg-strong: #d1fae5;
+  --theme-soft-border: #6ee7b7;
+  --theme-ink: #047857;
+  --theme-hero-grad: linear-gradient(135deg, #064e3b 0%, #059669 52%, #0f766e 100%);
+  --theme-btn-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --theme-canvas-light: radial-gradient(circle at 8% 8%, #d1fae5 0%, transparent 42%),
+                        radial-gradient(circle at 92% 12%, #ccfbf1 0%, transparent 40%),
+                        radial-gradient(circle at 82% 88%, #fef3c7 0%, transparent 42%),
+                        linear-gradient(160deg, #ecfdf5 0%, #f0fdfa 55%, #f0fdf4 100%);
+  --theme-sidebar-light: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+  --theme-header-light: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(236,253,245,0.95) 60%, rgba(240,253,250,0.95) 100%);
+  --theme-card-lip: #a7f3d0;
+  --theme-card-border: #a7f3d0;
+  --theme-glow: rgba(5, 150, 105, 0.30);
+}
+
+html[data-theme="indigo"] {
+  --theme-primary: #4f46e5;
+  --theme-primary-hover: #4338ca;
+  --theme-primary-dark: #312e81;
+  --theme-secondary: #7c3aed;
+  --theme-soft-bg: #eef2ff;
+  --theme-soft-bg-strong: #e0e7ff;
+  --theme-soft-border: #a5b4fc;
+  --theme-ink: #4338ca;
+  --theme-hero-grad: linear-gradient(135deg, #312e81 0%, #4f46e5 52%, #7c3aed 100%);
+  --theme-btn-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --theme-canvas-light: radial-gradient(circle at 8% 8%, #e0e7ff 0%, transparent 42%),
+                        radial-gradient(circle at 92% 12%, #ede9fe 0%, transparent 40%),
+                        radial-gradient(circle at 82% 88%, #fce7f3 0%, transparent 40%),
+                        linear-gradient(160deg, #eef2ff 0%, #f5f3ff 55%, #f8fafc 100%);
+  --theme-sidebar-light: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+  --theme-header-light: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(238,242,255,0.95) 60%, rgba(245,243,255,0.95) 100%);
+  --theme-card-lip: #c7d2fe;
+  --theme-card-border: #c7d2fe;
+  --theme-glow: rgba(79, 70, 229, 0.30);
+}
+
+html[data-theme="burgundy"] {
+  --theme-primary: #be123c;
+  --theme-primary-hover: #9f1239;
+  --theme-primary-dark: #881337;
+  --theme-secondary: #d97706;
+  --theme-soft-bg: #fff1f2;
+  --theme-soft-bg-strong: #ffe4e6;
+  --theme-soft-border: #fda4af;
+  --theme-ink: #9f1239;
+  --theme-hero-grad: linear-gradient(135deg, #881337 0%, #be123c 55%, #b45309 100%);
+  --theme-btn-grad: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+  --theme-canvas-light: radial-gradient(circle at 8% 8%, #ffe4e6 0%, transparent 42%),
+                        radial-gradient(circle at 92% 12%, #fef3c7 0%, transparent 42%),
+                        radial-gradient(circle at 82% 88%, #fce7f3 0%, transparent 40%),
+                        linear-gradient(160deg, #fff1f2 0%, #fffbeb 55%, #f8fafc 100%);
+  --theme-sidebar-light: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+  --theme-header-light: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,241,242,0.95) 60%, rgba(255,251,235,0.95) 100%);
+  --theme-card-lip: #fecdd3;
+  --theme-card-border: #fecdd3;
+  --theme-glow: rgba(190, 18, 60, 0.28);
+}
+
+html[data-theme="slate"] {
+  --theme-primary: #334155;
+  --theme-primary-hover: #1e293b;
+  --theme-primary-dark: #0f172a;
+  --theme-secondary: #0284c7;
+  --theme-soft-bg: #f0f9ff;
+  --theme-soft-bg-strong: #e0f2fe;
+  --theme-soft-border: #7dd3fc;
+  --theme-ink: #0369a1;
+  --theme-hero-grad: linear-gradient(135deg, #0f172a 0%, #334155 55%, #0369a1 100%);
+  --theme-btn-grad: linear-gradient(135deg, #334155 0%, #0284c7 100%);
+  --theme-canvas-light: radial-gradient(circle at 8% 8%, #e0f2fe 0%, transparent 42%),
+                        radial-gradient(circle at 92% 12%, #e2e8f0 0%, transparent 40%),
+                        radial-gradient(circle at 82% 88%, #fef3c7 0%, transparent 40%),
+                        linear-gradient(160deg, #f8fafc 0%, #e2e8f0 55%, #f0f9ff 100%);
+  --theme-sidebar-light: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  --theme-header-light: linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(241,245,249,0.96) 60%, rgba(240,249,255,0.95) 100%);
+  --theme-card-lip: #cbd5e1;
+  --theme-card-border: #cbd5e1;
+  --theme-glow: rgba(2, 132, 199, 0.28);
+}
+
+/* =========================================================
+   Apply Active Theme Accent Colors (Both Dark & Light Mode)
+   ========================================================= */
+
+header {
+  border-bottom: 3px solid var(--theme-primary) !important;
+}
+
+/* Scrollbar adopts theme hue */
+::-webkit-scrollbar-thumb {
+  background: var(--theme-soft-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+}
+
+/* Hero Welcome Banners & Calculator Banner dynamically adopt theme gradient */
+main [class*="from-blue-900"],
+main [class*="from-blue-950"] {
+  background: var(--theme-hero-grad) !important;
+  border-color: var(--theme-primary-dark) !important;
+}
+
+/* Primary theme CTA gradients & active nav buttons (exclude translucent /20 pills) */
+header button[class*="from-blue-600"],
+aside button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]),
+main button[class*="from-blue-600"],
+main button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]),
+.fixed button[class*="from-blue-600"],
+.fixed button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]),
+nav[aria-label="Mobile navigation"] button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]) {
+  background: var(--theme-btn-grad) !important;
+  border-color: var(--theme-primary) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 var(--theme-primary-dark),
+    0 10px 18px -4px var(--theme-glow) !important;
+}
+
+header button[class*="from-blue-600"]:hover,
+aside button[class*="bg-blue-600"]:hover,
+main button[class*="from-blue-600"]:hover,
+main button[class*="bg-blue-600"]:hover,
+.fixed button[class*="from-blue-600"]:hover,
+.fixed button[class*="bg-blue-600"]:hover {
+  filter: brightness(1.08);
+}
+
+header button[class*="from-blue-600"]:active,
+aside button[class*="bg-blue-600"]:active,
+main button[class*="from-blue-600"]:active,
+main button[class*="bg-blue-600"]:active {
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.3),
+    0 1px 0 var(--theme-primary-dark) !important;
+}
+
+/* Keep solid header toggle active button crisp & themed */
+header button[class*="bg-blue-600"] {
+  background: var(--theme-btn-grad) !important;
+  color: #ffffff !important;
+  border-color: var(--theme-primary-dark) !important;
+}
+
+/* =========================================================
+   Colorful, Ultra-Readable Light Mode System (html:not(.dark))
+   ========================================================= */
+
+html:not(.dark) body {
+  background: var(--theme-canvas-light) !important;
+  background-attachment: fixed !important;
+  color: #0f172a !important;
+}
+
+/* Colorful luminous page background (Login, App shell, Main canvas) */
+html:not(.dark) .min-h-screen.bg-slate-950,
+html:not(.dark) main.bg-slate-950,
+html:not(.dark) main[class*="bg-slate-950/"] {
+  background: var(--theme-canvas-light) !important;
+  color: #0f172a !important;
+}
+
+/* App shell outer frame in Mobile Preview mode */
+html:not(.dark) .min-h-screen[class*="bg-slate-900"] {
+  background: var(--theme-canvas-light) !important;
+}
+
+/* Modal overlays stay crisp translucent dark scrim */
+html:not(.dark) .fixed.inset-0[class*="bg-slate-950"] {
+  background-color: rgba(15, 23, 42, 0.55) !important;
+}
+
+/* Header, Sidebar, Mobile Nav get subtle theme-tinted glass surfaces */
+html:not(.dark) header {
+  background: var(--theme-header-light) !important;
+  box-shadow: 0 4px 20px -6px var(--theme-glow) !important;
+}
+
+html:not(.dark) aside {
+  background: var(--theme-sidebar-light) !important;
+  border-right: 1px solid var(--theme-card-border) !important;
+  box-shadow: 4px 0 22px -12px var(--theme-glow) !important;
+}
+
+html:not(.dark) nav[aria-label="Mobile navigation"] {
+  background: var(--theme-header-light) !important;
+  border-top: 2px solid var(--theme-primary) !important;
+}
+
+/* Cards & Modals -> Crisp Porcelain White (avoid matching hover:bg-slate-900/...) */
+html:not(.dark) .bg-slate-900,
+html:not(.dark) [class^="bg-slate-900/"],
+html:not(.dark) [class*=" bg-slate-900/"] {
+  background-color: #ffffff !important;
+}
+
+/* Inner surfaces, chips, table headers, subtle pills (avoid matching hover:bg-slate-800/...) */
+html:not(.dark) .bg-slate-800,
+html:not(.dark) [class^="bg-slate-800/"],
+html:not(.dark) [class*=" bg-slate-800/"] {
+  background-color: #eef2f6 !important;
+}
+
+html:not(.dark) .bg-slate-950:not(.min-h-screen):not(body),
+html:not(.dark) [class^="bg-slate-950/"]:not(.fixed.inset-0):not(main),
+html:not(.dark) [class*=" bg-slate-950/"]:not(.fixed.inset-0):not(main) {
+  background-color: var(--theme-soft-bg) !important;
+}
+
+/* Table headers pop with soft theme color */
+html:not(.dark) thead tr {
+  background-color: var(--theme-soft-bg) !important;
+  border-bottom: 2px solid var(--theme-soft-border) !important;
+}
+
+html:not(.dark) thead th {
+  color: var(--theme-ink) !important;
+  font-weight: 800 !important;
+}
+
+html:not(.dark) tbody tr:hover {
+  background-color: var(--theme-soft-bg) !important;
+}
+
+/* Inputs, selects, textareas stay crisp white with deep ink text */
+html:not(.dark) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+html:not(.dark) input:focus:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html:not(.dark) select:focus,
+html:not(.dark) textarea:focus {
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 0 0 3px var(--theme-soft-bg-strong) !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #64748b !important;
+}
+
+html:not(.dark) select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) #role-select {
+  background-color: transparent !important;
+  color: #0f172a !important;
+}
+
+/* Colorful vibrant pastel tint surfaces (avoid matching blur orbs or hover: utilities) */
+html:not(.dark) [class^="bg-red-950"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-red-950"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-red-900/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-red-900/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-red-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-red-500/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-rose-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-rose-500/"]:not(.blur-3xl) {
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+}
+
+html:not(.dark) [class^="bg-orange-900/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-orange-900/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-orange-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-orange-500/"]:not(.blur-3xl) {
+  background-color: #ffedd5 !important;
+  border-color: #fb923c !important;
+}
+
+html:not(.dark) [class^="bg-amber-900/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-amber-900/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-amber-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-amber-500/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-amber-400/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-amber-400/"]:not(.blur-3xl) {
+  background-color: #fef3c7 !important;
+  border-color: #f59e0b !important;
+}
+
+html:not(.dark) [class^="bg-emerald-900/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-emerald-900/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-emerald-600/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-emerald-600/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-emerald-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-emerald-500/"]:not(.blur-3xl) {
+  background-color: #d1fae5 !important;
+  border-color: #34d399 !important;
+}
+
+html:not(.dark) [class^="bg-blue-950/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-blue-950/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-blue-900/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-blue-900/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-blue-600/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-blue-600/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-blue-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-blue-500/"]:not(.blur-3xl) {
+  background-color: #dbeafe !important;
+  border-color: #60a5fa !important;
+}
+
+html:not(.dark) [class^="bg-indigo-900/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-indigo-900/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-indigo-600/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-indigo-600/"]:not(.blur-3xl),
+html:not(.dark) [class^="bg-indigo-500/"]:not(.blur-3xl),
+html:not(.dark) [class*=" bg-indigo-500/"]:not(.blur-3xl) {
+  background-color: #e0e7ff !important;
+  border-color: #818cf8 !important;
+}
+
+/* Keep blurred decorative orbs inside Hero Banners soft & translucent */
+html:not(.dark) main [class*="from-blue-900"] .blur-3xl,
+html:not(.dark) main [class*="from-blue-950"] .blur-3xl {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Dashboard KPI Cards get vivid colorful top accent bars in Light Mode */
+html:not(.dark) main .grid > div[class*="hover:border-blue-500"] {
+  border-top: 4px solid #2563eb !important;
+  border-color: #bfdbfe !important;
+  border-top-color: #2563eb !important;
+}
+html:not(.dark) main .grid > div[class*="hover:border-emerald-500"] {
+  border-top: 4px solid #059669 !important;
+  border-color: #a7f3d0 !important;
+  border-top-color: #059669 !important;
+}
+html:not(.dark) main .grid > div[class*="hover:border-amber-500"] {
+  border-top: 4px solid #d97706 !important;
+  border-color: #fde68a !important;
+  border-top-color: #d97706 !important;
+}
+html:not(.dark) main .grid > div[class*="hover:border-indigo-500"] {
+  border-top: 4px solid #4f46e5 !important;
+  border-color: #c7d2fe !important;
+  border-top-color: #4f46e5 !important;
+}
+
+/* Crisp light borders and dividers */
+html:not(.dark) [class*="border-slate-900"],
+html:not(.dark) [class*="border-slate-800"],
+html:not(.dark) [class*="border-slate-700"] {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) [class*="divide-slate-800"] > :not(:first-child),
+html:not(.dark) [class*="divide-slate-700"] > :not(:first-child) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Hover row/button tones in light mode */
+html:not(.dark) [class*="hover:bg-slate-800"]:hover,
+html:not(.dark) [class*="hover:bg-slate-700"]:hover {
+  background-color: var(--theme-soft-bg-strong) !important;
+}
+
+/* Solid colored icon badge hovers stay vibrant with white icons */
+html:not(.dark) .group:hover [class*="group-hover:bg-blue-600"] {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+html:not(.dark) .group:hover [class*="group-hover:bg-emerald-600"] {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+html:not(.dark) .group:hover [class*="group-hover:bg-amber-600"] {
+  background-color: #d97706 !important;
+  color: #ffffff !important;
+}
+html:not(.dark) .group:hover [class*="group-hover:bg-indigo-600"] {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   Ultra-Readable Light Mode Typography (Zero White-on-Light!)
+   ========================================================= */
+
+/* Step 1: Turn ALL text-white, slate-100..600 into rich dark ink by default */
+html:not(.dark) .text-white,
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-slate-600 {
+  color: #64748b !important;
+}
+
+/* Step 2: Rich saturated accent inks for high contrast on white & pastel surfaces */
+html:not(.dark) .text-amber-200,
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html:not(.dark) .text-orange-300,
+html:not(.dark) .text-orange-400 {
+  color: #c2410c !important;
+}
+
+html:not(.dark) .text-emerald-200,
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html:not(.dark) .text-blue-100,
+html:not(.dark) .text-blue-200,
+html:not(.dark) .text-blue-300,
+html:not(.dark) .text-blue-400,
+html:not(.dark) [class*="text-blue-200/"] {
+  color: var(--theme-ink) !important;
+}
+
+html:not(.dark) .text-indigo-200,
+html:not(.dark) .text-indigo-300,
+html:not(.dark) .text-indigo-400 {
+  color: #4338ca !important;
+}
+
+html:not(.dark) .text-red-200,
+html:not(.dark) .text-red-300,
+html:not(.dark) .text-red-400,
+html:not(.dark) .text-red-500,
+html:not(.dark) .text-rose-200,
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400 {
+  color: #b91c1c !important;
+}
+
+/* Step 3: Safe hover ink colors in Light Mode (never turn white on light!) */
+html:not(.dark) [class*="hover:text-white"]:hover,
+html:not(.dark) [class*="hover:text-slate-100"]:hover {
+  color: #0f172a !important;
+}
+html:not(.dark) [class*="hover:text-blue-300"]:hover {
+  color: var(--theme-primary-dark) !important;
+}
+html:not(.dark) [class*="hover:text-amber-300"]:hover {
+  color: #78350f !important;
+}
+html:not(.dark) [class*="hover:text-red-200"]:hover,
+html:not(.dark) [class*="hover:text-red-300"]:hover,
+html:not(.dark) [class*="hover:text-red-400"]:hover {
+  color: #7f1d1d !important;
+}
+
+/* Step 4: Crisp WHITE text ONLY inside genuinely opaque dark/colored surfaces */
+
+/* Solid opaque action buttons & active pills (explicitly excluding /10 /20 /30 /40 /50 translucent tints) */
+html:not(.dark) button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]),
+html:not(.dark) button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]) *,
+html:not(.dark) button[class*="bg-blue-500"]:not([class*="bg-blue-500/"]),
+html:not(.dark) button[class*="bg-blue-500"]:not([class*="bg-blue-500/"]) *,
+html:not(.dark) button[class*="from-blue-600"],
+html:not(.dark) button[class*="from-blue-600"] *,
+html:not(.dark) button[class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]),
+html:not(.dark) button[class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]) *,
+html:not(.dark) button[class*="from-emerald-600"],
+html:not(.dark) button[class*="from-emerald-600"] *,
+html:not(.dark) button[class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]),
+html:not(.dark) button[class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]) *,
+html:not(.dark) button[class*="from-indigo-600"],
+html:not(.dark) button[class*="from-indigo-600"] *,
+html:not(.dark) button[class*="bg-amber-600"]:not([class*="bg-amber-600/"]),
+html:not(.dark) button[class*="bg-amber-600"]:not([class*="bg-amber-600/"]) *,
+html:not(.dark) button[class*="from-amber-500"],
+html:not(.dark) button[class*="from-amber-500"] *,
+html:not(.dark) button[class*="bg-red-600"]:not([class*="bg-red-600/"]),
+html:not(.dark) button[class*="bg-red-600"]:not([class*="bg-red-600/"]) *,
+html:not(.dark) button[class*="bg-rose-600"]:not([class*="bg-rose-600/"]),
+html:not(.dark) button[class*="bg-rose-600"]:not([class*="bg-rose-600/"]) *,
+html:not(.dark) button[class*="bg-rose-700"]:not([class*="bg-rose-700/"]),
+html:not(.dark) button[class*="bg-rose-700"]:not([class*="bg-rose-700/"]) *,
+html:not(.dark) button[class*="bg-slate-700"]:not([class*="bg-slate-700/"]) {
+  color: #ffffff !important;
+}
+
+/* Solid amber-500 buttons (e.g., Mobile View / Light active toggle) get crisp dark ink */
+html:not(.dark) button[class*="bg-amber-500"]:not([class*="bg-amber-500/"]),
+html:not(.dark) button[class*="bg-amber-500"]:not([class*="bg-amber-500/"]) * {
+  color: #0f172a !important;
+}
+
+/* Solid hover state for translucent emerald Approve button */
+html:not(.dark) button[class*="hover:bg-emerald-600"]:hover,
+html:not(.dark) button[class*="hover:bg-emerald-600"]:hover * {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+/* Dark theme Hero Banners (`DashboardView`, `LoanCalculatorView`) stay ultra-vibrant with crisp white text */
+html:not(.dark) main [class*="from-blue-900"] *,
+html:not(.dark) main [class*="from-blue-950"] * {
+  color: #ffffff !important;
+}
+html:not(.dark) main [class*="from-blue-900"] .text-amber-400,
+html:not(.dark) main [class*="from-blue-950"] .text-amber-400 {
+  color: #fde047 !important;
+}
+html:not(.dark) main [class*="from-blue-900"] span[class*="bg-amber-400/"],
+html:not(.dark) main [class*="from-blue-950"] span[class*="bg-amber-400/"] {
+  background-color: rgba(251, 191, 36, 0.22) !important;
+  border-color: rgba(253, 224, 71, 0.5) !important;
+  color: #fef08a !important;
+}
+html:not(.dark) main [class*="from-blue-900"] p,
+html:not(.dark) main [class*="from-blue-950"] p,
+html:not(.dark) main [class*="from-blue-900"] .text-blue-200,
+html:not(.dark) main [class*="from-blue-950"] .text-blue-200 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+/* Glass-frosted secondary buttons inside Hero Banner so they look sleek & readable */
+html:not(.dark) main [class*="from-blue-900"] button[class*="bg-slate-800"] {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(6px);
+}
+html:not(.dark) main [class*="from-blue-900"] button[class*="bg-slate-800"]:hover {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+html:not(.dark) main [class*="from-blue-900"] button[class*="bg-slate-800"] svg {
+  color: #fde047 !important;
+}
+
+/* Keep solid bg-slate-700 badge/tab readable */
+html:not(.dark) button[class*="bg-slate-700"]:not([class*="bg-slate-700/"]) {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+/* Ensure Sidebar inactive items stay deep ink and hover crisply with theme tint */
+html:not(.dark) aside button:not([class*="bg-blue-600"]):not([class*="btn-3d-"]) {
+  color: #1e293b !important;
+}
+html:not(.dark) aside button:not([class*="bg-blue-600"]):not([class*="btn-3d-"]):hover {
+  background-color: var(--theme-soft-bg-strong) !important;
+  color: #0f172a !important;
+}
+html:not(.dark) aside button[class*="bg-blue-600"] span,
+html:not(.dark) aside button[class*="bg-blue-600"] svg,
+html:not(.dark) aside button[class*="btn-3d-"] span,
+html:not(.dark) aside button[class*="btn-3d-"] svg {
+  color: #ffffff !important;
+}
+
+/* Mobile Shell frame in Light Mode */
+html:not(.dark) .mobile-shell {
+  background: var(--theme-canvas-light) !important;
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 25px 50px -12px var(--theme-glow) !important;
+}
+
+/* Light Mode Hero Banner 3D colorful extrusion lip (replaces dark black shadow) */
+html:not(.dark) main [class*="from-blue-900"],
+html:not(.dark) main [class*="from-blue-950"] {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 0 rgba(15, 23, 42, 0.22),
+    0 7px 0 var(--theme-primary-dark),
+    0 20px 36px -10px var(--theme-glow) !important;
+}
+
+/* Vibrant 3D Dashboard Utility Classes (crisp high-contrast in BOTH Light & Dark Modes) */
+.card-3d-shell {
+  border-radius: 1.25rem;
+  transform-style: preserve-3d;
+  background: linear-gradient(165deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1.5px solid rgba(99, 102, 241, 0.35);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(2, 6, 23, 0.55),
+    0 8px 0 rgba(15, 23, 42, 0.85),
+    0 22px 38px -12px rgba(37, 99, 235, 0.32);
+}
+
+html:not(.dark) .card-3d-shell {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5ff 100%) !important;
+  border: 1.5px solid #93c5fd !important;
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -2px 0 #bfdbfe,
+    0 7px 0 #60a5fa,
+    0 20px 34px -10px rgba(37, 99, 235, 0.28) !important;
+}
+
+.card-3d-header-ribbon {
+  background: linear-gradient(95deg, #1d4ed8 0%, #4f46e5 52%, #7c3aed 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(30, 27, 75, 0.35);
+}
+html:not(.dark) .card-3d-header-ribbon,
+html:not(.dark) .card-3d-header-ribbon * {
+  color: #ffffff !important;
+}
+html:not(.dark) .card-3d-header-ribbon .card-3d-pill-gold {
+  background: rgba(251, 191, 36, 0.25) !important;
+  border-color: rgba(253, 224, 71, 0.7) !important;
+  color: #fef08a !important;
+}
+
+.card-3d-subtile {
+  border-radius: 1rem;
+  transform: translateY(0);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-3d-subtile:hover {
+  transform: translateY(-4px);
+}
+.card-3d-subtile:active {
+  transform: translateY(2px);
+}
+
+.card-3d-blue {
+  background: linear-gradient(155deg, #1e3a8a 0%, #0f172a 78%);
+  border: 1.5px solid #3b82f6;
+  box-shadow: inset 0 1.5px 0 rgba(191, 219, 254, 0.32), 0 5px 0 #1e40af, 0 12px 20px -6px rgba(37, 99, 235, 0.38);
+}
+.card-3d-emerald {
+  background: linear-gradient(155deg, #064e3b 0%, #0f172a 78%);
+  border: 1.5px solid #10b981;
+  box-shadow: inset 0 1.5px 0 rgba(167, 243, 208, 0.32), 0 5px 0 #047857, 0 12px 20px -6px rgba(16, 185, 129, 0.36);
+}
+.card-3d-rose {
+  background: linear-gradient(155deg, #7f1d1d 0%, #0f172a 78%);
+  border: 1.5px solid #f43f5e;
+  box-shadow: inset 0 1.5px 0 rgba(254, 205, 211, 0.28), 0 5px 0 #be123c, 0 12px 20px -6px rgba(244, 63, 94, 0.35);
+}
+
+html:not(.dark) .card-3d-blue {
+  background: linear-gradient(155deg, #ffffff 0%, #dbeafe 100%) !important;
+  border: 1.5px solid #60a5fa !important;
+  border-top: 4px solid #2563eb !important;
+  box-shadow: inset 0 2px 0 #ffffff, 0 5px 0 #3b82f6, 0 14px 24px -8px rgba(37, 99, 235, 0.32) !important;
+}
+html:not(.dark) .card-3d-blue:hover {
+  box-shadow: inset 0 2px 0 #ffffff, 0 8px 0 #2563eb, 0 20px 30px -8px rgba(37, 99, 235, 0.42) !important;
+}
+
+html:not(.dark) .card-3d-emerald {
+  background: linear-gradient(155deg, #ffffff 0%, #d1fae5 100%) !important;
+  border: 1.5px solid #34d399 !important;
+  border-top: 4px solid #059669 !important;
+  box-shadow: inset 0 2px 0 #ffffff, 0 5px 0 #10b981, 0 14px 24px -8px rgba(5, 150, 105, 0.30) !important;
+}
+html:not(.dark) .card-3d-emerald:hover {
+  box-shadow: inset 0 2px 0 #ffffff, 0 8px 0 #059669, 0 20px 30px -8px rgba(5, 150, 105, 0.40) !important;
+}
+
+html:not(.dark) .card-3d-rose {
+  background: linear-gradient(155deg, #ffffff 0%, #ffe4e6 100%) !important;
+  border: 1.5px solid #fb7185 !important;
+  border-top: 4px solid #e11d48 !important;
+  box-shadow: inset 0 2px 0 #ffffff, 0 5px 0 #f43f5e, 0 14px 24px -8px rgba(225, 29, 72, 0.28) !important;
+}
+html:not(.dark) .card-3d-rose:hover {
+  box-shadow: inset 0 2px 0 #ffffff, 0 8px 0 #e11d48, 0 20px 30px -8px rgba(225, 29, 72, 0.38) !important;
+}
+
+.card-3d-amber-hero {
+  background: linear-gradient(145deg, #f59e0b 0%, #ea580c 60%, #d97706 100%) !important;
+  border: 1.5px solid #fcd34d !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 0 rgba(124, 45, 18, 0.3),
+    0 7px 0 #b45309,
+    0 20px 34px -8px rgba(234, 88, 12, 0.48) !important;
+}
+.card-3d-amber-hero:hover {
+  transform: translateY(-4px) perspective(900px) rotateX(1.2deg);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 10px 0 #b45309,
+    0 26px 40px -10px rgba(234, 88, 12, 0.58) !important;
+}
+.card-3d-amber-hero,
+.card-3d-amber-hero * {
+  color: #ffffff !important;
+}
+html:not(.dark) .card-3d-amber-hero .card-3d-icon-box {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Vibrant 3D Icon Cube */
+.card-3d-icon-blue {
+  background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #1e3a8a, 0 6px 12px -2px rgba(37, 99, 235, 0.45) !important;
+}
+.card-3d-icon-emerald {
+  background: linear-gradient(145deg, #10b981 0%, #047857 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #064e3b, 0 6px 12px -2px rgba(16, 185, 129, 0.45) !important;
+}
+.card-3d-icon-rose {
+  background: linear-gradient(145deg, #f43f5e 0%, #be123c 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #881337, 0 6px 12px -2px rgba(244, 63, 94, 0.45) !important;
+}
+html:not(.dark) .card-3d-icon-blue *,
+html:not(.dark) .card-3d-icon-emerald *,
+html:not(.dark) .card-3d-icon-rose * {
+  color: #ffffff !important;
+}
+
+/* Light Mode 3D Elevated Cards (Crisp porcelain with theme-tinted bottom lip) */
+html:not(.dark) main [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not([class*="from-blue-9"]):not([class*="from-blue-950"]):not(.card-3d-shell):not(.card-3d-amber-hero):not(.card-3d-subtile):not(input):not(select):not(textarea),
+html:not(.dark) main [class*="rounded-3xl"]:not(.print-page):not(.no-3d):not([class*="from-blue-9"]):not([class*="from-blue-950"]):not(.card-3d-shell):not(.card-3d-amber-hero):not(.card-3d-subtile):not(input):not(select):not(textarea),
+html:not(.dark) .fixed [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+html:not(.dark) .fixed [class*="rounded-3xl"]:not(.print-page):not(.no-3d):not(input):not(select):not(textarea),
+html:not(.dark) .mobile-shell [class*="rounded-2xl"]:not(.print-page):not(.no-3d):not([class*="from-blue-9"]):not(.card-3d-shell):not(.card-3d-amber-hero):not(.card-3d-subtile):not(input):not(select):not(textarea) {
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -1px 0 var(--theme-card-lip),
+    0 5px 0 var(--theme-card-lip),
+    0 14px 26px -10px var(--theme-glow);
+}
+
+html:not(.dark) main [class*="rounded-2xl"][class*="cursor-pointer"]:not(.print-page):not(.card-3d-amber-hero):not(.card-3d-subtile):hover,
+html:not(.dark) main [class*="rounded-3xl"][class*="cursor-pointer"]:not(.print-page):not(.card-3d-amber-hero):not(.card-3d-subtile):hover {
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    0 8px 0 var(--theme-soft-border),
+    0 20px 32px -10px var(--theme-glow);
+}
+
+/* Light Mode Active Mobile Bottom Nav button stays crisp solid white on vibrant gradient */
+html:not(.dark) nav[aria-label="Mobile navigation"] button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]),
+html:not(.dark) nav[aria-label="Mobile navigation"] button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]) svg,
+html:not(.dark) nav[aria-label="Mobile navigation"] button[class*="bg-blue-600"]:not([class*="bg-blue-600/"]) span {
+  color: #ffffff !important;
+}
+
+/* Light Mode 3D Ceramic Neutral Buttons */
+html:not(.dark) button:not(.no-3d):not([class*="hover:underline"]):not([class*="translate-y-1/2"]):not([class*="bg-blue-"]):not([class*="from-blue-"]):not([class*="bg-emerald-"]):not([class*="from-emerald-"]):not([class*="bg-amber-"]):not([class*="from-amber-"]):not([class*="bg-indigo-"]):not([class*="from-indigo-"]):not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 var(--theme-card-lip),
+    0 3px 0 #94a3b8,
+    0 6px 12px -4px rgba(15, 23, 42, 0.14);
+}
+
+html:not(.dark) button:not(.no-3d):not([class*="hover:underline"]):not([class*="translate-y-1/2"]):not([class*="bg-blue-"]):not([class*="from-blue-"]):not([class*="bg-emerald-"]):not([class*="from-emerald-"]):not([class*="bg-amber-"]):not([class*="from-amber-"]):not([class*="bg-indigo-"]):not([class*="from-indigo-"]):not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled):active {
+  box-shadow:
+    inset 0 2px 3px rgba(15, 23, 42, 0.16),
+    0 1px 0 #94a3b8;
+}
+
+html:not(.dark) header button:not([class*="bg-blue-600"]):not([class*="bg-amber-500"]):not([class*="from-blue-600"]):not([class*="bg-red-950"]):not([class*="bg-emerald-500"]):not([class*="btn-3d-"]),
+html:not(.dark) nav[aria-label="Mobile navigation"] button:not([class*="bg-blue-600"]):not([class*="btn-3d-"]),
+html:not(.dark) aside button:not([class*="bg-blue-600"]):not([class*="btn-3d-"]) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 0 var(--theme-card-lip);
+}
+
+/* Theme Swatch Dots in Settings & Header always show their true theme colors */
+html:not(.dark) span.rounded-full.bg-blue-600 { background-color: #2563eb !important; }
+html:not(.dark) span.rounded-full.bg-emerald-600,
+html:not(.dark) span.rounded-full.bg-emerald-500 { background-color: #059669 !important; }
+html:not(.dark) span.rounded-full.bg-indigo-600,
+html:not(.dark) span.rounded-full.bg-indigo-500 { background-color: #4f46e5 !important; }
+html:not(.dark) span.rounded-full.bg-rose-700,
+html:not(.dark) span.rounded-full.bg-rose-600 { background-color: #be123c !important; }
+html:not(.dark) span.rounded-full.bg-slate-600,
+html:not(.dark) span.rounded-full.bg-slate-500 { background-color: #475569 !important; }
+
+/* Settings theme picker active card highlights with selected theme color */
+html:not(.dark) main button[class*="ring-blue-500"] {
+  background-color: var(--theme-soft-bg) !important;
+  border-color: var(--theme-primary) !important;
+  color: var(--theme-ink) !important;
+  box-shadow: 0 4px 0 var(--theme-card-lip), 0 0 0 2px var(--theme-primary) !important;
+}
+
+/* =========================================================
+   Unique Color-Coded 3D Tactile Button System
+   Guaranteed crisp white ink & icon visibility in Light & Dark
+   ========================================================= */
+
+.btn-3d-sapphire,
+.btn-3d-emerald,
+.btn-3d-teal,
+.btn-3d-cyan,
+.btn-3d-indigo,
+.btn-3d-violet,
+.btn-3d-pink,
+.btn-3d-rose,
+.btn-3d-orange,
+.btn-3d-amber {
+  color: #ffffff !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  font-weight: 800 !important;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 140ms ease !important;
+}
+
+.btn-3d-sapphire *,
+.btn-3d-emerald *,
+.btn-3d-teal *,
+.btn-3d-cyan *,
+.btn-3d-indigo *,
+.btn-3d-violet *,
+.btn-3d-pink *,
+.btn-3d-rose *,
+.btn-3d-orange *,
+.btn-3d-amber * {
+  color: #ffffff !important;
+}
+
+.btn-3d-sapphire:hover,
+.btn-3d-emerald:hover,
+.btn-3d-teal:hover,
+.btn-3d-cyan:hover,
+.btn-3d-indigo:hover,
+.btn-3d-violet:hover,
+.btn-3d-pink:hover,
+.btn-3d-rose:hover,
+.btn-3d-orange:hover,
+.btn-3d-amber:hover {
+  transform: translateY(-1.5px) !important;
+  filter: brightness(1.08) !important;
+}
+
+.btn-3d-sapphire:active,
+.btn-3d-emerald:active,
+.btn-3d-teal:active,
+.btn-3d-cyan:active,
+.btn-3d-indigo:active,
+.btn-3d-violet:active,
+.btn-3d-pink:active,
+.btn-3d-rose:active,
+.btn-3d-orange:active,
+.btn-3d-amber:active {
+  transform: translateY(2px) !important;
+  filter: brightness(0.96) !important;
+}
+
+.btn-3d-sapphire {
+  background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%) !important;
+  border-color: #60a5fa !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #1e3a8a, 0 8px 16px -4px rgba(37,99,235,0.45) !important;
+}
+.btn-3d-emerald {
+  background: linear-gradient(145deg, #10b981 0%, #047857 100%) !important;
+  border-color: #34d399 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #064e3b, 0 8px 16px -4px rgba(5,150,105,0.45) !important;
+}
+.btn-3d-teal {
+  background: linear-gradient(145deg, #14b8a6 0%, #0f766e 100%) !important;
+  border-color: #2dd4bf !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #134e4a, 0 8px 16px -4px rgba(13,148,136,0.45) !important;
+}
+.btn-3d-cyan {
+  background: linear-gradient(145deg, #06b6d4 0%, #0369a1 100%) !important;
+  border-color: #22d3ee !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 3.5px 0 #0c4a6e, 0 8px 16px -4px rgba(6,182,212,0.45) !important;
+}
+.btn-3d-indigo {
+  background: linear-gradient(145deg, #6366f1 0%, #4338ca 100%) !important;
+  border-color: #818cf8 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #312e81, 0 8px 16px -4px rgba(79,70,229,0.45) !important;
+}
+.btn-3d-violet {
+  background: linear-gradient(145deg, #a855f7 0%, #6d28d9 100%) !important;
+  border-color: #c084fc !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #4c1d95, 0 8px 16px -4px rgba(147,51,234,0.45) !important;
+}
+.btn-3d-pink {
+  background: linear-gradient(145deg, #ec4899 0%, #be185d 100%) !important;
+  border-color: #f472b6 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #831843, 0 8px 16px -4px rgba(219,39,119,0.45) !important;
+}
+.btn-3d-rose {
+  background: linear-gradient(145deg, #f43f5e 0%, #b91c1c 100%) !important;
+  border-color: #fb7185 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 3.5px 0 #7f1d1d, 0 8px 16px -4px rgba(225,29,72,0.45) !important;
+}
+.btn-3d-orange {
+  background: linear-gradient(145deg, #f97316 0%, #c2410c 100%) !important;
+  border-color: #fb923c !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 3.5px 0 #7c2d12, 0 8px 16px -4px rgba(234,88,12,0.45) !important;
+}
+.btn-3d-amber {
+  background: linear-gradient(145deg, #f59e0b 0%, #b45309 100%) !important;
+  border-color: #fcd34d !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 3.5px 0 #78350f, 0 8px 16px -4px rgba(217,119,6,0.45) !important;
+}
+
+/* Override Light Mode Hero Banner button dimming so unique colors stay vibrant */
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-cyan,
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-emerald,
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-orange,
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-violet,
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-pink {
+  color: #ffffff !important;
+}
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-cyan svg,
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-emerald svg,
+html:not(.dark) main [class*="from-blue-900"] button.btn-3d-orange svg {
+  color: #ffffff !important;
+}
+
+/* Ensure Collection frame buttons keep their unique vibrant colors in Light Mode */
+html:not(.dark) .collection-gold-frame-inner button.btn-3d-emerald,
+html:not(.dark) .collection-gold-frame-inner button.btn-3d-sapphire,
+html:not(.dark) .collection-gold-frame-inner button.btn-3d-orange,
+html:not(.dark) .collection-gold-frame-inner button.btn-3d-violet {
+  color: #ffffff !important;
+}
+
+/* Print Styles for Receipts and Single-Page A4 Legal Documents */
+@page {
+  size: A4 portrait;
+  margin: 6mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  main,
+  .overflow-y-auto,
+  .overflow-hidden {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  * {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .mobile-shell {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .mobile-shell .mobile-main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .print-page {
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    border: 6px double #d97706 !important;
+    border-radius: 0 !important;
+    padding: 1.1rem 1.35rem !important;
+    margin: 0 auto !important;
+    width: 198mm !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    page-break-after: avoid;
+  }
+  .print-page.print-page-full {
+    min-height: 274mm !important;
+    max-height: 282mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  .print-page.dp-note-half {
+    min-height: 132mm !important;
+    max-height: 142mm !important;
+    padding: 0.9rem 1.2rem !important;
+  }
+  .print-page.print-page-thermal {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    border: 1px dashed #64748b !important;
+    padding: 3mm !important;
+    margin: 0 auto !important;
+    font-size: 10px !important;
+  }
+  .print-page.print-no-gold-border {
+    border: 1px solid #cbd5e1 !important;
+  }
+  .print-page * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* Isolated single-click print engine */
+  html.instant-print-active,
+  html.instant-print-active body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  html.instant-print-active body > *:not(#instant-print-root) {
+    display: none !important;
+  }
+  html.instant-print-active #instant-print-root {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  html.instant-print-active #instant-print-root .print-modal-light {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  html.instant-print-active #instant-print-root .print-modal-light [class*="bg-slate-9"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="bg-slate-8"] {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  html.instant-print-active #instant-print-root .print-modal-light .text-white,
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-slate-1"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-slate-2"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-slate-3"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-slate-4"] {
+    color: #0f172a !important;
+  }
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-blue-4"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-emerald-4"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="text-amber-4"] {
+    color: #1e293b !important;
+  }
+  html.instant-print-active #instant-print-root .print-modal-light [class*="border-slate-8"],
+  html.instant-print-active #instant-print-root .print-modal-light [class*="border-slate-7"] {
+    border-color: #cbd5e1 !important;
+  }
+}
+
+/* Signature Double-Gold Outer Frame for Collection View (matches reference style) */
+.collection-gold-frame {
+  border-radius: 18px;
+  border: 1.5px solid rgba(217, 160, 54, 0.72);
+  padding: 4px;
+  background: transparent;
+}
+.collection-gold-frame-inner {
+  border-radius: 14px;
+  border: 1px solid rgba(217, 160, 54, 0.45);
+}
+html:not(.dark) .collection-gold-frame {
+  border-color: rgba(180, 120, 20, 0.72);
+}
+html:not(.dark) .collection-gold-frame-inner {
+  border-color: rgba(180, 120, 20, 0.45);
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .collection-gold-frame-inner [class*="bg-[#1a2234]"] {
+  background: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .collection-gold-frame-inner [class*="bg-[#161e2e]"] {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .collection-gold-frame-inner [class*="bg-[#1d2538]"] {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .collection-gold-frame-inner .text-white {
+  color: #0f172a !important;
+}
+html:not(.dark) .collection-gold-frame-inner button[class*="bg-[#5b52e8]"] {
+  background: #5b52e8 !important;
+  color: #ffffff !important;
+}
+html:not(.dark) .collection-gold-frame-inner button[class*="bg-[#5b52e8]"] * {
+  color: #ffffff !important;
+}
+html:not(.dark) .collection-gold-frame-inner [class*="bg-[#4b271c]"] {
+  background: #ffedd5 !important;
+  color: #c2410c !important;
+}
+
+/* Light-paper normalization when exporting dark-mode views/modals to PDF */
+.pdf-capture-light,
+.pdf-capture-light * {
+  box-shadow: none !important;
+}
+.pdf-capture-light {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+.pdf-capture-light [class*="bg-slate-9"],
+.pdf-capture-light [class*="bg-slate-8"] {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+.pdf-capture-light .text-white,
+.pdf-capture-light [class*="text-slate-1"],
+.pdf-capture-light [class*="text-slate-2"],
+.pdf-capture-light [class*="text-slate-3"],
+.pdf-capture-light [class*="text-slate-4"],
+.pdf-capture-light [class*="text-slate-5"] {
+  color: #0f172a !important;
+}
+.pdf-capture-light [class*="text-blue-4"],
+.pdf-capture-light [class*="text-emerald-4"],
+.pdf-capture-light [class*="text-amber-4"] {
+  color: #1e293b !important;
+}
+.pdf-capture-light [class*="border-slate-8"],
+.pdf-capture-light [class*="border-slate-7"],
+.pdf-capture-light [class*="divide-slate-8"] > * {
+  border-color: #cbd5e1 !important;
+}
+.pdf-capture-light button {
+  display: none !important;
+}
+.pdf-capture-light input,
+.pdf-capture-light select {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+
+
